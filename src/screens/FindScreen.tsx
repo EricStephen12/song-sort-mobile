@@ -150,7 +150,7 @@ export const FindScreen: React.FC<FindScreenProps> = ({
       recorder.record();
 
       transitionTo('listening');
-      maxRecordTimeout.current = setTimeout(() => stopRecordingAndIdentify(), 10_000);
+      maxRecordTimeout.current = setTimeout(() => stopRecordingAndIdentify(), 30_000);
     } catch (err: any) {
       Alert.alert('Microphone error', err.message || 'Could not start recording.');
       transitionTo('idle');
@@ -190,7 +190,7 @@ export const FindScreen: React.FC<FindScreenProps> = ({
       });
 
       const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Search timed out. Please check your connection and try again.')), 15000)
+        setTimeout(() => reject(new Error('Search timed out. Please check your connection and try again.')), 30000)
       );
 
       const upload = await Promise.race([uploadPromise, timeoutPromise]);
@@ -311,7 +311,7 @@ export const FindScreen: React.FC<FindScreenProps> = ({
       >
         <View style={styles.listeningContent}>
           <Text style={styles.listeningHeadline}>Listening.</Text>
-          <Text style={styles.listeningSubtext}>Keep playing, singing, or humming...</Text>
+          <Text style={styles.listeningSubtext}>Keep humming or singing for up to 20 seconds...</Text>
 
           {/* Dynamic Waveform */}
           <View style={styles.liveWaveformWrapper}>

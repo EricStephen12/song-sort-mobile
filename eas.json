@@ -4,32 +4,12 @@
     "appVersionSource": "local"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "ios": {
-        "simulator": false
-      }
-    },
     "preview": {
       "distribution": "internal",
       "ios": {
-        "resourceClass": "m-medium"
-      }
-    },
-    "production": {
-      "distribution": "store",
-      "ios": {
-        "resourceClass": "m-medium"
-      }
-    }
-  },
-  "submit": {
-    "production": {
-      "ios": {
-        "appleId": "deamirclothingstores@gmail.com",
-        "ascAppId": "",
-        "appleTeamId": ""
+        "resourceClass": "m-medium",
+        "simulator": false,
+        "enterpriseProvisioning": "adhoc"
       }
     }
   }
